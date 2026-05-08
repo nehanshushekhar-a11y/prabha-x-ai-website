@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog — PrabhaXAi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f5f7ff;--bg2:#eef0f8;--surface:#ffffff;--surface2:#f0f2fc;--border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.14);--accent:#4f6ef7;--accent2:#7c3aff;--accent3:#00b89a;--text:#0d1020;--text2:#4a5270;--text3:#8890aa;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+  body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.5}
+  h1,h2,h3,h4{font-family:'Geist',sans-serif}
+  .gradient-text{background:linear-gradient(120deg,#3d5ce8 0%,#7c3aff 50%,#4f6ef7 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .section-label{display:inline-flex;align-items:center;gap:8px;font-size:.75rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.12em;margin-bottom:16px}
+  .section-label::before{content:'';width:20px;height:1px;background:var(--accent)}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .fade-in{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+  .fade-in.visible{opacity:1;transform:none}
+
+  /* HERO */
+  .page-hero{padding:140px 40px 72px;text-align:center;position:relative;overflow:hidden}
+  .page-hero-glow{position:absolute;top:0;left:50%;transform:translateX(-50%);width:800px;height:500px;pointer-events:none;background:radial-gradient(ellipse at center,rgba(79,110,247,.13) 0%,rgba(124,58,255,.06) 40%,transparent 70%)}
+  .page-hero h1{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:800;line-height:1.08;letter-spacing:-.03em;max-width:760px;margin:0 auto 20px;animation:fadeUp .7s ease both}
+  .page-hero p{font-size:1.05rem;color:var(--text2);max-width:520px;margin:0 auto 36px;font-weight:300;line-height:1.7;animation:fadeUp .7s ease .1s both}
+
+  /* NEWSLETTER */
+  .newsletter-bar{max-width:540px;margin:0 auto 0;display:flex;gap:0;border-radius:12px;overflow:hidden;border:1px solid var(--border2);box-shadow:0 8px 32px rgba(79,110,247,.12);background:var(--surface);animation:fadeUp .7s ease .2s both}
+  .newsletter-bar input{flex:1;border:none;padding:14px 18px;font-size:.9rem;font-family:'Inter',sans-serif;color:var(--text);outline:none;background:transparent}
+  .newsletter-bar input::placeholder{color:var(--text3)}
+  .newsletter-bar button{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff;padding:0 24px;font-size:.875rem;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;white-space:nowrap;transition:all .2s}
+  .newsletter-bar button:hover{opacity:.9}
+
+  /* FILTER TABS */
+  .blog-
+  .blog-tab{background:none;border:1px solid var(--border);color:var(--text2);padding:7px 18px;border-radius:100px;font-size:.85rem;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s}
+  .blog-tab:hover{border-color:var(--accent);color:var(--accent)}
+  .blog-tab.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:500}
+  .blog-search{margin-left:auto;background:var(--surface);border:1px solid var(--border);padding:8px 16px;border-radius:8px;font-size:.875rem;font-family:'Inter',sans-serif;color:var(--text);outline:none;width:200px}
+  .blog-search:focus{border-color:var(--accent)}
+
+  /* FEATURED POST */
+  .blog-wrap{max-width:1160px;margin:0 auto;padding:52px 40px 100px}
+  .featured-post{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--surface);border:1px solid var(--border2);border-radius:20px;overflow:hidden;margin-bottom:52px;transition:all .3s;box-shadow:0 8px 32px rgba(0,0,0,.06)}
+  .featured-post:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(79,110,247,.12);border-color:rgba(79,110,247,.2)}
+  .featured-thumb{background:linear-gradient(135deg,rgba(79,110,247,.15),rgba(124,58,255,.2));display:flex;align-items:center;justify-content:center;font-size:5rem;min-height:280px}
+  .featured-body{padding:44px 44px}
+  .featured-meta{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .post-cat{font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:100px;text-transform:uppercase;letter-spacing:.06em}
+  .cat-product{background:rgba(79,110,247,.1);color:var(--accent)}
+  .cat-guides{background:rgba(0,184,154,.1);color:#00956e}
+  .cat-industry{background:rgba(124,58,255,.1);color:var(--accent2)}
+  .cat-ai{background:rgba(255,140,50,.12);color:#d97706}
+  .post-date{font-size:.8rem;color:var(--text3)}
+  .featured-body h2{font-size:clamp(1.4rem,2.5vw,1.9rem);font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-bottom:12px}
+  .featured-body p{font-size:.9rem;color:var(--text2);line-height:1.75;margin-bottom:24px}
+  .post-author{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+  .author-avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#fff;flex-shrink:0}
+  .author-name{font-size:.85rem;font-weight:500}
+  .author-title{font-size:.75rem;color:var(--text3)}
+  .read-link{display:inline-flex;align-items:center;gap:6px;font-size:.875rem;font-weight:500;color:var(--accent);text-decoration:none;transition:gap .2s}
+  .read-link:hover{gap:10px}
+
+  /* GRID */
+  .posts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .post-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all .25s;cursor:pointer}
+  .post-card:hover{transform:translateY(-4px);box-shadow:0 16px 44px rgba(79,110,247,.1);border-color:rgba(79,110,247,.2)}
+  .post-thumb{height:160px;display:flex;align-items:center;justify-content:center;font-size:3rem}
+  .post-body{padding:24px 22px}
+  .post-meta{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .post-body h3{font-size:1.05rem;font-weight:700;letter-spacing:-.01em;line-height:1.35;margin-bottom:10px}
+  .post-body p{font-size:.83rem;color:var(--text2);line-height:1.65;margin-bottom:18px}
+  .post-
+  .post-author-sm{display:flex;align-items:center;gap:8px}
+  .author-avatar-sm{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700;color:#fff}
+  .author-name-sm{font-size:.78rem;color:var(--text3)}
+  .read-time{font-size:.75rem;color:var(--text3)}
+
+  /* NEWSLETTER CTA */
+  .nl-cta{background:linear-gradient(135deg,rgba(79,110,247,.06),rgba(124,58,255,.06));border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:80px 40px;text-align:center;margin-top:60px}
+  .nl-cta-inner{max-width:520px;margin:0 auto}
+  .nl-cta h2{font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;letter-spacing:-.03em;margin-bottom:12px}
+  .nl-cta p{color:var(--text2);font-size:.95rem;font-weight:300;margin-bottom:28px;line-height:1.7}
+  .nl-form{display:flex;gap:0;border-radius:10px;overflow:hidden;border:1px solid var(--border2);max-width:420px;margin:0 auto;background:var(--surface);box-shadow:0 4px 20px rgba(0,0,0,.06)}
+  .nl-form input{flex:1;border:none;padding:13px 16px;font-size:.875rem;font-family:'Inter',sans-serif;color:var(--text);outline:none;background:transparent}
+  .nl-form button{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff;padding:0 20px;font-size:.85rem;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif}
+  @media(max-width:1000px){.posts-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:900px){.featured-post{grid-template-columns:1fr}.featured-thumb{min-height:180px}.nav-links,}
+  @media(max-width:600px){.posts-grid{grid-template-columns:1fr}.blog-search{width:100%;margin-left:0}.newsletter-bar{flex-direction:column;border-radius:12px}.newsletter-bar button{padding:12px}}
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:68px;background:rgba(245,247,255,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:all .3s}
+  .nav-logo{display:flex;align-items:center;gap:10px;font-size:1.1rem;font-weight:700;color:var(--text);text-decoration:none;font-family:'Geist',sans-serif;letter-spacing:-0.02em}
+  .logo-icon{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;flex-shrink:0}
+  .nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+  .nav-links a{color:var(--text2);text-decoration:none;font-size:.9rem;padding:6px 14px;border-radius:8px;transition:all .2s}
+  .nav-links a:hover{color:var(--text);background:rgba(0,0,0,.05)}
+  .nav-links a.active{color:var(--accent);font-weight:500;background:rgba(79,110,247,.07)}
+  .nav-actions{display:flex;align-items:center;gap:10px}
+  .btn-ghost{background:none;border:1px solid var(--border2);color:var(--text2);padding:8px 18px;border-radius:8px;font-size:.875rem;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--text)}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff;padding:9px 20px;border-radius:8px;font-size:.875rem;cursor:pointer;font-family:'Inter',sans-serif;font-weight:500;transition:all .2s;box-shadow:0 4px 20px rgba(79,110,247,.3)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 28px rgba(79,110,247,.45)}
+  .btn-large{padding:14px 32px;border-radius:10px;font-size:.95rem;font-weight:500}
+  .btn-outline{background:none;border:1px solid var(--border2);color:var(--text2);padding:13px 28px;border-radius:10px;font-size:.95rem;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+  .btn-outline:hover{border-color:rgba(0,0,0,.3);color:var(--text);background:rgba(0,0,0,.04)}
+  .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+  .hamburger span{display:block;width:22px;height:2px;background:var(--text2);border-radius:2px;transition:.3s}
+  /* FOOTER */
+  footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 40px 32px}
+  .footer-inner{max-width:1200px;margin:0 auto}
+  .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+  .footer-brand p{font-size:.875rem;color:var(--text3);margin-top:12px;line-height:1.65;max-width:260px}
+  .footer-col-title{font-family:'Geist',sans-serif;font-size:.8rem;font-weight:700;color:var(--text);margin-bottom:16px}
+  .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .footer-col a{color:var(--text3);text-decoration:none;font-size:.85rem;transition:color .2s}
+  .footer-col a:hover{color:var(--text2)}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--border);flex-wrap:wrap;gap:12px}
+  .footer-copy{font-size:.8rem;color:var(--text3)}
+  .footer-status{display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--text3)}
+  .status-dot{width:7px;height:7px;background:var(--accent3);border-radius:50%}
+</style>
+</head>
+<body>
+<nav id="navbar">
+  <a class="nav-logo" href="index.html">
+    <div class="logo-icon">A</div>
+    PrabhaXAi
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-ghost">Sign In</button>
+    <button class="btn-primary">Start Free Trial →</button>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-glow"></div>
+  <div class="section-label" style="justify-content:center">The PrabhaXAi Blog</div>
+  <h1>Hiring insights,<br><span class="gradient-text">straight from the trenches</span></h1>
+  <p>Practical advice on recruiting, candidate experience, team building, and AI in hiring — written by recruiters for recruiters.</p>
+  <div class="newsletter-bar">
+    <input type="email" placeholder="Your work email address…">
+    <button>Subscribe →</button>
+  </div>
+</div>
+
+<div class="blog-nav fade-in">
+  <button class="blog-tab active" onclick="filterTag(this,'all')">All Posts</button>
+  <button class="blog-tab" onclick="filterTag(this,'product')">Product</button>
+  <button class="blog-tab" onclick="filterTag(this,'guides')">Guides</button>
+  <button class="blog-tab" onclick="filterTag(this,'industry')">Industry</button>
+  <button class="blog-tab" onclick="filterTag(this,'ai')">AI & Automation</button>
+  <input class="blog-search" type="text" placeholder="🔍 Search posts…">
+</div>
+
+<div class="blog-wrap">
+  <!-- FEATURED -->
+  <div class="featured-post fade-in" data-tag="ai">
+    <div class="featured-thumb">🤖</div>
+    <div class="featured-body">
+      <div class="featured-meta">
+        <span class="post-cat cat-ai">AI & Automation</span>
+        <span class="post-date">Dec 15, 2025 · 8 min read</span>
+      </div>
+      <h2>How AI Screening Can Cut Your Time-to-Shortlist by 60%</h2>
+      <p>We analysed 140,000 hiring decisions made inside PrabhaXAi over the past year. Here's what the data reveals about where AI saves the most time — and where human judgment still wins.</p>
+      <div class="post-author">
+        <div class="author-avatar" style="background:linear-gradient(135deg,var(--accent),var(--accent2))">PK</div>
+        <div><div class="author-name">Prabha Krishnan</div><div class="author-title">Co-founder & CEO</div></div>
+      </div>
+      <a class="read-link" href="#">Read the full article →</a>
+    </div>
+  </div>
+
+  <!-- GRID -->
+  <div class="posts-grid">
+
+    <div class="post-card fade-in" data-tag="guides">
+      <div class="post-thumb" style="background:linear-gradient(135deg,rgba(0,184,154,.1),rgba(0,184,154,.2))">📋</div>
+      <div class="post-body">
+        <div class="post-meta"><span class="post-cat cat-guides">Guide</span><span class="post-date">Dec 10, 2025</span></div>
+        <h3>The Complete Interview Scorecard Template (Free Download)</h3>
+        <p>A structured scorecard your team can use immediately to evaluate candidates consistently across every stage.</p>
+        <div class="post-footer">
+          <div class="post-author-sm"><div class="author-avatar-sm" style="background:#00956e">SM</div><span class="author-name-sm">Shreya Menon</span></div>
+          <span class="read-time">6 min read</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-card fade-in" data-tag="industry">
+      <div class="post-thumb" style="background:linear-gradient(135deg,rgba(124,58,255,.1),rgba(124,58,255,.2))">📊</div>
+      <div class="post-body">
+        <div class="post-meta"><span class="post-cat cat-industry">Industry</span><span class="post-date">Dec 5, 2025</span></div>
+        <h3>2025 State of Recruiting in India: Key Trends Every Agency Should Know</h3>
+        <p>We surveyed 620 Indian recruiting professionals. Here are the findings that surprised us most.</p>
+        <div class="post-footer">
+          <div class="post-author-sm"><div class="author-avatar-sm" style="background:var(--accent2)">VN</div><span class="author-name-sm">Vikram Nair</span></div>
+          <span class="read-time">11 min read</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-card fade-in" data-tag="product">
+      <div class="post-thumb" style="background:linear-gradient(135deg,rgba(79,110,247,.1),rgba(79,110,247,.2))">🚀</div>
+      <div class="post-body">
+        <div class="post-meta"><span class="post-cat cat-product">Product</span><span class="post-date">Nov 28, 2025</span></div>
+        <h3>Introducing the Client Portal: Share Shortlists Without Sharing Your Dashboard</h3>
+        <p>A closer look at how the new Client Portal works and the workflow improvements it unlocks for agencies.</p>
+        <div class="post-footer">
+          <div class="post-author-sm"><div class="author-avatar-sm" style="background:var(--accent)">AR</div><span class="author-name-sm">Arjun Rao</span></div>
+          <span class="read-time">5 min read</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-card fade-in" data-tag="guides">
+      <div class="post-thumb" style="background:linear-gradient(135deg,rgba(255,140,50,.1),rgba(255,140,50,.2))">✉️</div>
+      <div class="post-body">
+        <div class="post-meta"><span class="post-cat cat-guides">Guide</span><span class="post-date">Nov 18, 2025</span></div>
+        <h3>10 Candidate Email Templates That Actually Get Replies</h3>
+        <p>Copy-paste templates for every stage of the hiring funnel — from first outreach to offer letters.</p>
+        <div class="post-footer">
+          <div class="post-author-sm"><div class="author-avatar-sm" style="background:#00956e">SM</div><span class="author-name-sm">Shreya Menon</span></div>
+          <span class="read-time">7 min read</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-card fade-in" data-tag="ai">
+      <div class="post-thumb" style="background:linear-gradient(135deg,rgba(79,110,247,.08),rgba(124,58,255,.15))">🧠</div>
+      <div class="post-body">
+        <div class="post-meta"><span class="post-cat cat-ai">AI & Automation</span><span class="post-date">Nov 8, 2025</span></div>
+        <h3>Bias in AI Hiring Tools: What It Is, Why It Matters, and How We Address It</h3>
+        <p>An honest conversation about algorithmic bias in recruiting software — and the specific steps PrabhaXAi takes to mitigate it.</p>
+        <div class="post-footer">
+          <div class="post-author-sm"><div class="author-avatar-sm" style="background:linear-gradient(135deg,var(--accent),var(--accent2))">PK</div><span class="author-name-sm">Prabha Krishnan</span></div>
+          <span class="read-time">10 min read</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-card fade-in" data-tag="industry">
+      <div class="post-thumb" style="background:linear-gradient(135deg,rgba(34,197,94,.1),rgba(0,184,154,.15))">🏆</div>
+      <div class="post-body">
+        <div class="post-meta"><span class="post-cat cat-industry">Industry</span><span class="post-date">Oct 30, 2025</span></div>
+        <h3>Why the Best Agencies Are Moving Away from Retainer Models in 2025</h3>
+        <p>Contingency vs retainer — the tide is turning. Here's what top-performing agencies are doing instead.</p>
+        <div class="post-footer">
+          <div class="post-author-sm"><div class="author-avatar-sm" style="background:var(--accent)">AR</div><span class="author-name-sm">Arjun Rao</span></div>
+          <span class="read-time">9 min read</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="nl-cta">
+  <div class="nl-cta-inner fade-in">
+    <div class="section-label" style="justify-content:center">Stay in the loop</div>
+    <h2>Get the best articles<br><span class="gradient-text">delivered weekly</span></h2>
+    <p>No spam. Just the most useful recruiting insights, product updates, and hiring tips — every Tuesday.</p>
+    <div class="nl-form">
+      <input type="email" placeholder="Enter your work email…">
+      <button>Subscribe</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="nav-logo" href="index.html"><div class="logo-icon">A</div>PrabhaXAi Software</a>
+        <p>Complete applicant tracking and hiring management platform for modern recruiting teams and agencies.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Product</div>
+        <ul><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="integrations.html">Integrations</a></li><li><a href="changelog.html">Changelog</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Platform</div>
+        <ul><li><a href="#">Dashboard</a></li><li><a href="#">Job Openings</a></li><li><a href="#">Candidates</a></li><li><a href="#">Reports</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Company</div>
+        <ul><li><a href="about.html">About</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li><li><a href="careers.html">Careers</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Legal</div>
+        <ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="security.html">Security</a></li><li><a href="gdpr.html">GDPR</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 PrabhaXAi Software. All rights reserved.</span>
+      <div class="footer-status"><span class="status-dot"></span>All systems operational</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  
+  
+  function filterTag(btn,tag){
+    document.querySelectorAll('.blog-tab').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.post-card,.featured-post').forEach(c=>{
+      c.style.display=(tag==='all'||c.dataset.tag===tag)?'':'none';
+    });
+  }
+  const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:0.08});
+  document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.style.background = window.scrollY > 20 ? 'rgba(245,247,255,0.96)' : 'rgba(245,247,255,0.85)';
+  });
+  document.getElementById('hamburger').addEventListener('click', function() {
+    const links = document.querySelector('.nav-links');
+    const actions = document.querySelector('.nav-actions');
+    if (links.style.display === 'flex') { links.style.display = ''; actions.style.display = ''; }
+    else { links.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:68px;left:0;right:0;background:rgba(245,247,255,0.98);padding:20px;gap:4px;border-bottom:1px solid rgba(0,0,0,.08);backdrop-filter:blur(20px);z-index:99'; actions.style.cssText = 'display:flex;position:fixed;left:0;right:0;background:rgba(245,247,255,0.98);padding:16px 20px;gap:10px;bottom:0;border-top:1px solid rgba(0,0,0,.08);z-index:99'; }
+  });
+</script>
+</body>
+</html>

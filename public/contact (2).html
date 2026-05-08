@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — PrabhaXAi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f5f7ff;--bg2:#eef0f8;--surface:#ffffff;--surface2:#f0f2fc;--border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.14);--accent:#4f6ef7;--accent2:#7c3aff;--accent3:#00b89a;--text:#0d1020;--text2:#4a5270;--text3:#8890aa;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+  body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.5}
+  h1,h2,h3,h4{font-family:'Geist',sans-serif}
+  .gradient-text{background:linear-gradient(120deg,#3d5ce8 0%,#7c3aff 50%,#4f6ef7 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+  .section-label{display:inline-flex;align-items:center;gap:8px;font-size:.75rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.12em;margin-bottom:16px}
+  .section-label::before{content:'';width:20px;height:1px;background:var(--accent)}
+  h2{font-size:clamp(1.9rem,3.5vw,2.9rem);font-weight:800;line-height:1.12;letter-spacing:-.03em}
+
+  /* PAGE HERO */
+  .page-hero{padding:140px 40px 80px;text-align:center;position:relative;overflow:hidden}
+  .page-hero-glow{position:absolute;top:0;left:50%;transform:translateX(-50%);width:800px;height:500px;pointer-events:none;background:radial-gradient(ellipse at center,rgba(79,110,247,.13) 0%,rgba(124,58,255,.06) 40%,transparent 70%)}
+  .page-hero h1{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:800;line-height:1.08;letter-spacing:-.03em;max-width:760px;margin:0 auto 20px;animation:fadeUp .7s ease both}
+  .page-hero p{font-size:clamp(1rem,1.8vw,1.15rem);color:var(--text2);max-width:520px;margin:0 auto;font-weight:300;line-height:1.7;animation:fadeUp .7s ease .1s both}
+
+  /* CONTACT LAYOUT */
+  .contact-section{max-width:1100px;margin:0 auto;padding:0 40px 100px;display:grid;grid-template-columns:1fr 1.4fr;gap:60px;align-items:start}
+
+  /* LEFT SIDE */
+  .contact-info{display:flex;flex-direction:column;gap:32px}
+  .contact-option{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px 24px;display:flex;align-items:flex-start;gap:16px;transition:all .25s;cursor:pointer}
+  .contact-option:hover{border-color:rgba(79,110,247,.25);transform:translateY(-2px);box-shadow:0 12px 32px rgba(79,110,247,.08)}
+  .co-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+  .co-content h3{font-size:1rem;font-weight:700;font-family:'Geist',sans-serif;margin-bottom:5px}
+  .co-content p{font-size:.85rem;color:var(--text2);line-height:1.55;margin-bottom:10px}
+  .co-link{font-size:.85rem;color:var(--accent);font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+  .co-link:hover{text-decoration:underline}
+
+  .office-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:28px 24px}
+  .office-card h3{font-family:'Geist',sans-serif;font-size:1rem;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+  .offices{display:flex;flex-direction:column;gap:16px}
+  .office{display:flex;flex-direction:column;gap:3px}
+  .office-city{font-size:.875rem;font-weight:600;font-family:'Geist',sans-serif}
+  .office-addr{font-size:.8rem;color:var(--text3);line-height:1.5}
+  .office-divider{border:none;border-top:1px solid var(--border);margin:4px 0}
+
+  .trust-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px}
+  .trust-items{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .trust-item{text-align:center;padding:14px 10px;background:var(--bg2);border-radius:10px}
+  .trust-val{font-family:'Geist',sans-serif;font-size:1.4rem;font-weight:800;letter-spacing:-.02em;color:var(--accent)}
+  .trust-lbl{font-size:.72rem;color:var(--text3);margin-top:3px}
+
+  /* RIGHT SIDE — FORM */
+  .contact-form-card{background:var(--surface);border:1px solid var(--border2);border-radius:20px;padding:40px 36px;box-shadow:0 20px 60px rgba(0,0,0,.08)}
+  .form-title{font-family:'Geist',sans-serif;font-size:1.4rem;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+  .form-subtitle{font-size:.875rem;color:var(--text2);margin-bottom:28px}
+  .form-group{margin-bottom:20px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+  label{display:block;font-size:.8rem;font-weight:600;color:var(--text);margin-bottom:7px;font-family:'Geist',sans-serif}
+  input,textarea,select{width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:10px;padding:12px 14px;font-size:.9rem;font-family:'Inter',sans-serif;color:var(--text);outline:none;transition:all .2s;-webkit-appearance:none}
+  input:focus,textarea:focus,select:focus{border-color:var(--accent);background:var(--surface);box-shadow:0 0 0 3px rgba(79,110,247,.1)}
+  input::placeholder,textarea::placeholder{color:var(--text3)}
+  textarea{resize:vertical;min-height:120px;line-height:1.6}
+  select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238890aa' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+  .form-submit{width:100%;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff;padding:15px;border-radius:10px;font-size:.95rem;cursor:pointer;font-family:'Inter',sans-serif;font-weight:500;transition:all .2s;box-shadow:0 4px 20px rgba(79,110,247,.3);letter-spacing:.01em}
+  .form-submit:hover{transform:translateY(-1px);box-shadow:0 6px 28px rgba(79,110,247,.45)}
+  .form-note{font-size:.75rem;color:var(--text3);text-align:center;margin-top:14px}
+  .form-success{display:none;text-align:center;padding:32px 20px}
+  .form-success-icon{font-size:3rem;margin-bottom:12px}
+  .form-success h3{font-family:'Geist',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:8px}
+  .form-success p{font-size:.875rem;color:var(--text2)}
+
+  /* TOPIC PILLS */
+  .topic-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .topic-pill{background:var(--bg2);border:1px solid var(--border2);border-radius:100px;padding:6px 14px;font-size:.8rem;cursor:pointer;transition:all .2s;color:var(--text2);user-select:none}
+  .topic-pill:hover{border-color:var(--accent);color:var(--accent)}
+  .topic-pill.selected{background:rgba(79,110,247,.1);border-color:var(--accent);color:var(--accent);font-weight:500}
+  .topic-label{display:block;font-size:.8rem;font-weight:600;color:var(--text);margin-bottom:10px;font-family:'Geist',sans-serif}
+
+  /* FOOTER */
+
+  .fade-in{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+  .fade-in.visible{opacity:1;transform:translateY(0)}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+  @media(max-width:900px){.contact-section{grid-template-columns:1fr}.contact-info{order:2}.contact-form-card{order:1}}
+  @media(max-width:768px){.nav-links,.page-hero{padding:120px 20px 60px}.contact-section{padding:0 20px 60px}.form-row{grid-template-columns:1fr}.footer-brand{grid-column:1/-1}}
+  @media(max-width:480px){.trust-items{grid-template-columns:1fr 1fr}}
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:68px;background:rgba(245,247,255,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:all .3s}
+  .nav-logo{display:flex;align-items:center;gap:10px;font-size:1.1rem;font-weight:700;color:var(--text);text-decoration:none;font-family:'Geist',sans-serif;letter-spacing:-0.02em}
+  .logo-icon{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;flex-shrink:0}
+  .nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+  .nav-links a{color:var(--text2);text-decoration:none;font-size:.9rem;padding:6px 14px;border-radius:8px;transition:all .2s}
+  .nav-links a:hover{color:var(--text);background:rgba(0,0,0,.05)}
+  .nav-links a.active{color:var(--accent);font-weight:500;background:rgba(79,110,247,.07)}
+  .nav-actions{display:flex;align-items:center;gap:10px}
+  .btn-ghost{background:none;border:1px solid var(--border2);color:var(--text2);padding:8px 18px;border-radius:8px;font-size:.875rem;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--text)}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff;padding:9px 20px;border-radius:8px;font-size:.875rem;cursor:pointer;font-family:'Inter',sans-serif;font-weight:500;transition:all .2s;box-shadow:0 4px 20px rgba(79,110,247,.3)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 28px rgba(79,110,247,.45)}
+  .btn-large{padding:14px 32px;border-radius:10px;font-size:.95rem;font-weight:500}
+  .btn-outline{background:none;border:1px solid var(--border2);color:var(--text2);padding:13px 28px;border-radius:10px;font-size:.95rem;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+  .btn-outline:hover{border-color:rgba(0,0,0,.3);color:var(--text);background:rgba(0,0,0,.04)}
+  .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+  .hamburger span{display:block;width:22px;height:2px;background:var(--text2);border-radius:2px;transition:.3s}
+  /* FOOTER */
+  footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 40px 32px}
+  .footer-inner{max-width:1200px;margin:0 auto}
+  .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+  .footer-brand p{font-size:.875rem;color:var(--text3);margin-top:12px;line-height:1.65;max-width:260px}
+  .footer-col-title{font-family:'Geist',sans-serif;font-size:.8rem;font-weight:700;color:var(--text);margin-bottom:16px}
+  .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .footer-col a{color:var(--text3);text-decoration:none;font-size:.85rem;transition:color .2s}
+  .footer-col a:hover{color:var(--text2)}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--border);flex-wrap:wrap;gap:12px}
+  .footer-copy{font-size:.8rem;color:var(--text3)}
+  .footer-status{display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--text3)}
+  .status-dot{width:7px;height:7px;background:var(--accent3);border-radius:50%}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a class="nav-logo" href="index.html">
+    <div class="logo-icon">A</div>
+    PrabhaXAi
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-ghost">Sign In</button>
+    <button class="btn-primary">Start Free Trial →</button>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-glow"></div>
+  <div class="section-label" style="justify-content:center">Let's Talk</div>
+  <h1>We'd love to hear<br><span class="gradient-text">from you</span></h1>
+  <p>Whether you need a product demo, have a sales question, or need technical support — our team responds within one business day.</p>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section fade-in">
+  <!-- LEFT -->
+  <div class="contact-info">
+    <div class="contact-option">
+      <div class="co-icon" style="background:rgba(79,110,247,.1)">💬</div>
+      <div class="co-content">
+        <h3>Live Chat</h3>
+        <p>Get a real answer in minutes from a real person, not a bot.</p>
+        <a href="#" class="co-link">Start a chat →</a>
+      </div>
+    </div>
+    <div class="contact-option">
+      <div class="co-icon" style="background:rgba(0,184,154,.1)">📞</div>
+      <div class="co-content">
+        <h3>Schedule a Demo</h3>
+        <p>See PrabhaXAi live with a product specialist. 30 minutes, no commitment.</p>
+        <a href="#" class="co-link">Book a time →</a>
+      </div>
+    </div>
+    <div class="contact-option">
+      <div class="co-icon" style="background:rgba(124,58,255,.1)">📧</div>
+      <div class="co-content">
+        <h3>Email Support</h3>
+        <p>Detailed questions? Reach our support team directly anytime.</p>
+        <a href="mailto:hello@atssoftware.in" class="co-link">hello@atssoftware.in →</a>
+      </div>
+    </div>
+
+    <div class="office-card">
+      <h3>🌏 Our Offices</h3>
+      <div class="offices">
+        <div class="office">
+          <div class="office-city">Bengaluru (HQ)</div>
+          <div class="office-addr">91Springboard, Koramangala<br>Bengaluru, Karnataka 560034</div>
+        </div>
+        <hr class="office-divider">
+        <div class="office">
+          <div class="office-city">Mumbai</div>
+          <div class="office-addr">WeWork BKC, Bandra Kurla Complex<br>Mumbai, Maharashtra 400051</div>
+        </div>
+        <hr class="office-divider">
+        <div class="office">
+          <div class="office-city">Delhi NCR</div>
+          <div class="office-addr">Innov8 Coworking, Sector 44<br>Gurugram, Haryana 122003</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trust-card">
+      <div class="section-label" style="margin-bottom:12px">Why teams choose us</div>
+      <div class="trust-items">
+        <div class="trust-item"><div class="trust-val">4.9★</div><div class="trust-lbl">G2 Rating</div></div>
+        <div class="trust-item"><div class="trust-val">&lt;4h</div><div class="trust-lbl">Avg Response</div></div>
+        <div class="trust-item"><div class="trust-val">2,400+</div><div class="trust-lbl">Customers</div></div>
+        <div class="trust-item"><div class="trust-val">99.9%</div><div class="trust-lbl">Uptime SLA</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT — FORM -->
+  <div class="contact-form-card">
+    <div id="formWrap">
+      <div class="form-title">Send us a message</div>
+      <div class="form-subtitle">We'll get back to you within one business day.</div>
+
+      <div class="topic-label">What can we help with?</div>
+      <div class="topic-pills">
+        <div class="topic-pill selected" onclick="selectTopic(this)">Sales Demo</div>
+        <div class="topic-pill" onclick="selectTopic(this)">Pricing Question</div>
+        <div class="topic-pill" onclick="selectTopic(this)">Technical Support</div>
+        <div class="topic-pill" onclick="selectTopic(this)">Partnership</div>
+        <div class="topic-pill" onclick="selectTopic(this)">Other</div>
+      </div>
+
+      <div class="form-row">
+        <div><label for="fname">First Name</label><input type="text" id="fname" placeholder="Arjun"></div>
+        <div><label for="lname">Last Name</label><input type="text" id="lname" placeholder="Mehta"></div>
+      </div>
+      <div class="form-group">
+        <label for="email">Work Email</label>
+        <input type="email" id="email" placeholder="arjun@company.com">
+      </div>
+      <div class="form-group">
+        <label for="company">Company</label>
+        <input type="text" id="company" placeholder="Talent Inc.">
+      </div>
+      <div class="form-group">
+        <label for="team-size">Team Size</label>
+        <select id="team-size">
+          <option value="">Select team size...</option>
+          <option>Just me</option>
+          <option>2–5 recruiters</option>
+          <option>6–15 recruiters</option>
+          <option>16–50 recruiters</option>
+          <option>50+ recruiters</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Tell us what you're looking for, any specific requirements, or questions you have..."></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm()">Send Message →</button>
+      <div class="form-note">🔒 Your information is secure and will never be shared with third parties.</div>
+    </div>
+
+    <div class="form-success" id="formSuccess">
+      <div class="form-success-icon">🎉</div>
+      <h3>Message sent!</h3>
+      <p>Thanks for reaching out. Our team will get back to you within one business day.<br><br>In the meantime, feel free to explore our <a href="features.html" style="color:var(--accent)">features</a> or <a href="pricing.html" style="color:var(--accent)">pricing</a>.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="nav-logo" href="index.html"><div class="logo-icon">A</div>PrabhaXAi Software</a>
+        <p>Complete applicant tracking and hiring management platform for modern recruiting teams and agencies.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Product</div>
+        <ul><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="integrations.html">Integrations</a></li><li><a href="changelog.html">Changelog</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Platform</div>
+        <ul><li><a href="#">Dashboard</a></li><li><a href="#">Job Openings</a></li><li><a href="#">Candidates</a></li><li><a href="#">Reports</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Company</div>
+        <ul><li><a href="about.html">About</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li><li><a href="careers.html">Careers</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Legal</div>
+        <ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="security.html">Security</a></li><li><a href="gdpr.html">GDPR</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 PrabhaXAi Software. All rights reserved.</span>
+      <div class="footer-status"><span class="status-dot"></span>All systems operational</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  
+
+  function selectTopic(el) {
+    document.querySelectorAll('.topic-pill').forEach(p => p.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  function submitForm() {
+    const email = document.getElementById('email').value;
+    const fname = document.getElementById('fname').value;
+    if (!fname || !email) {
+      alert('Please fill in your name and email to continue.');
+      return;
+    }
+    document.getElementById('formWrap').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+
+  
+
+  const observer = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.style.background = window.scrollY > 20 ? 'rgba(245,247,255,0.96)' : 'rgba(245,247,255,0.85)';
+  });
+  document.getElementById('hamburger').addEventListener('click', function() {
+    const links = document.querySelector('.nav-links');
+    const actions = document.querySelector('.nav-actions');
+    if (links.style.display === 'flex') { links.style.display = ''; actions.style.display = ''; }
+    else { links.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:68px;left:0;right:0;background:rgba(245,247,255,0.98);padding:20px;gap:4px;border-bottom:1px solid rgba(0,0,0,.08);backdrop-filter:blur(20px);z-index:99'; actions.style.cssText = 'display:flex;position:fixed;left:0;right:0;background:rgba(245,247,255,0.98);padding:16px 20px;gap:10px;bottom:0;border-top:1px solid rgba(0,0,0,.08);z-index:99'; }
+  });
+</script>
+</body>
+</html>

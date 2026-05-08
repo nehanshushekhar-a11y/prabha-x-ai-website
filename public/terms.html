@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms of Service — PrabhaXAi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f5f7ff;--bg2:#eef0f8;--surface:#ffffff;--surface2:#f0f2fc;--border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.14);--accent:#4f6ef7;--accent2:#7c3aff;--accent3:#00b89a;--text:#0d1020;--text2:#4a5270;--text3:#8890aa; }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+  body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.5}
+  h1,h2,h3,h4{font-family:'Geist',sans-serif}
+
+  /* NAV — exact from index.html */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:68px;background:rgba(245,247,255,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:all .3s}
+  .nav-logo{display:flex;align-items:center;gap:10px;font-size:1.1rem;font-weight:700;color:var(--text);text-decoration:none;font-family:'Geist',sans-serif;letter-spacing:-0.02em}
+  .logo-icon{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;flex-shrink:0}
+  .nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+  .nav-links a{color:var(--text2);text-decoration:none;font-size:.9rem;padding:6px 14px;border-radius:8px;transition:all .2s}
+  .nav-links a:hover{color:var(--text);background:rgba(0,0,0,.05)}
+  .nav-links a.active{color:var(--accent);font-weight:500;background:rgba(79,110,247,.07)}
+  .nav-actions{display:flex;align-items:center;gap:10px}
+  .btn-ghost{background:none;border:1px solid var(--border2);color:var(--text2);padding:8px 18px;border-radius:8px;font-size:.875rem;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--text)}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff;padding:9px 20px;border-radius:8px;font-size:.875rem;cursor:pointer;font-family:'Inter',sans-serif;font-weight:500;transition:all .2s;box-shadow:0 4px 20px rgba(79,110,247,.3)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 28px rgba(79,110,247,.45)}
+  .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+  .hamburger span{display:block;width:22px;height:2px;background:var(--text2);border-radius:2px;transition:.3s}
+
+  /* PAGE LAYOUT */
+  .page-wrap{max-width:780px;margin:0 auto;padding:116px 40px 80px}
+
+  /* HERO */
+  .doc-hero{margin-bottom:52px;padding-bottom:36px;border-bottom:1px solid var(--border)}
+  .doc-label{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px}
+  .doc-label::before{content:'';width:18px;height:1px;background:var(--accent)}
+  .doc-hero h1{font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:12px}
+  .doc-meta{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .doc-meta-item{font-size:.82rem;color:var(--text3);display:flex;align-items:center;gap:6px}
+  .doc-meta-dot{width:3px;height:3px;background:var(--text3);border-radius:50%}
+
+  /* TABLE OF CONTENTS */
+  .toc{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px 28px;margin-bottom:48px}
+  .toc-title{font-family:'Geist',sans-serif;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text3);margin-bottom:14px}
+  .toc ol{list-style:none;display:flex;flex-direction:column;gap:6px;counter-reset:toc}
+  .toc ol li{counter-increment:toc}
+  .toc ol li a{display:flex;align-items:center;gap:10px;color:var(--text2);text-decoration:none;font-size:.875rem;padding:4px 0;transition:color .15s}
+  .toc ol li a::before{content:counter(toc,decimal-leading-zero);font-size:.7rem;font-weight:700;color:var(--accent);opacity:.6;min-width:22px}
+  .toc ol li a:hover{color:var(--accent)}
+
+  /* CONTENT */
+  .doc-body{display:flex;flex-direction:column;gap:44px}
+  .doc-section{scroll-margin-top:90px}
+  .doc-section h2{font-size:1.25rem;font-weight:700;letter-spacing:-.02em;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+  .sec-num{font-size:.7rem;font-weight:700;background:rgba(79,110,247,.1);color:var(--accent);padding:4px 9px;border-radius:6px;letter-spacing:.04em}
+  .doc-section p{font-size:.925rem;color:var(--text2);line-height:1.8;margin-bottom:12px}
+  .doc-section p:last-child{margin-bottom:0}
+  .doc-section ul{display:flex;flex-direction:column;gap:10px;padding-left:0;list-style:none;margin-bottom:4px}
+  .doc-section ul li{display:flex;align-items:flex-start;gap:12px;font-size:.9rem;color:var(--text2);line-height:1.7}
+  .doc-section ul li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:9px}
+  .doc-divider{height:1px;background:var(--border);border:none;margin:0}
+
+  /* CONTACT BOX */
+  .contact-box{background:linear-gradient(135deg,rgba(79,110,247,.06),rgba(124,58,255,.06));border:1px solid rgba(79,110,247,.15);border-radius:14px;padding:28px 32px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .contact-box-icon{font-size:2rem;flex-shrink:0}
+  .contact-box-text h4{font-family:'Geist',sans-serif;font-size:1rem;font-weight:700;margin-bottom:4px}
+  .contact-box-text p{font-size:.875rem;color:var(--text2);margin:0}
+  .contact-box-text a{color:var(--accent);text-decoration:none;font-weight:500}
+  .contact-box-text a:hover{text-decoration:underline}
+
+  /* FOOTER — exact from index.html */
+  footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 40px 32px}
+  .footer-inner{max-width:1200px;margin:0 auto}
+  .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+  .footer-brand p{font-size:.875rem;color:var(--text3);margin-top:12px;line-height:1.65;max-width:260px}
+  .footer-col-title{font-family:'Geist',sans-serif;font-size:.8rem;font-weight:700;color:var(--text);margin-bottom:16px}
+  .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .footer-col a{color:var(--text3);text-decoration:none;font-size:.85rem;transition:color .2s}
+  .footer-col a:hover{color:var(--text2)}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--border);flex-wrap:wrap;gap:12px}
+  .footer-copy{font-size:.8rem;color:var(--text3)}
+  .footer-status{display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--text3)}
+  .status-dot{width:7px;height:7px;background:var(--accent3);border-radius:50%}
+
+  @media(max-width:768px){nav{padding:0 20px}.nav-links,.nav-actions{display:none}.hamburger{display:flex}.footer-top{grid-template-columns:1fr 1fr;gap:24px}.page-wrap{padding:100px 20px 60px}}
+  @media(max-width:480px){.footer-top{grid-template-columns:1fr}.toc ol{gap:4px}}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a class="nav-logo" href="index.html">
+    <div class="logo-icon">A</div>
+    PrabhaXAi
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-ghost">Sign In</button>
+    <button class="btn-primary">Start Free Trial →</button>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="page-wrap">
+
+  <!-- HERO -->
+  <div class="doc-hero">
+    <div class="doc-label">Legal</div>
+    <h1>Terms of Service</h1>
+    <div class="doc-meta">
+      <span class="doc-meta-item">📅 Last updated: April 29, 2026</span>
+      <span class="doc-meta-dot"></span>
+      <span class="doc-meta-item">📄 9 sections</span>
+      <span class="doc-meta-dot"></span>
+      <span class="doc-meta-item">⏱ 4 min read</span>
+    </div>
+  </div>
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc">
+    <div class="toc-title">Table of Contents</div>
+    <ol>
+      <li><a href="#s1">Use of Service</a></li>
+      <li><a href="#s2">User Responsibilities</a></li>
+      <li><a href="#s3">Data Ownership</a></li>
+      <li><a href="#s4">Service Availability</a></li>
+      <li><a href="#s5">Prohibited Activities</a></li>
+      <li><a href="#s6">Termination</a></li>
+      <li><a href="#s7">Limitation of Liability</a></li>
+      <li><a href="#s8">Changes to Terms</a></li>
+      <li><a href="#s9">Contact</a></li>
+    </ol>
+  </div>
+
+  <p style="font-size:.925rem;color:var(--text2);line-height:1.8;margin-bottom:44px;">These Terms of Service govern your use of the PrabhaXAi Applicant Tracking System (ATS) platform. By accessing or using the platform, you agree to be bound by these terms. Please read them carefully.</p>
+
+  <!-- SECTIONS -->
+  <div class="doc-body">
+
+    <div class="doc-section" id="s1">
+      <h2><span class="sec-num">01</span> Use of Service</h2>
+      <ul>
+        <li>The ATS is intended for recruitment and hiring management purposes only.</li>
+        <li>You agree to use the platform in compliance with applicable laws and regulations.</li>
+        <li>You are responsible for maintaining the confidentiality of your account credentials.</li>
+      </ul>
+    </div>
+    <hr class="doc-divider">
+
+    <div class="doc-section" id="s2">
+      <h2><span class="sec-num">02</span> User Responsibilities</h2>
+      <ul>
+        <li>Ensure that all data uploaded (e.g., resumes, candidate information) is accurate and lawfully obtained.</li>
+        <li>Do not upload harmful, illegal, or infringing content to the platform.</li>
+        <li>You are solely responsible for all actions taken under your account.</li>
+      </ul>
+    </div>
+    <hr class="doc-divider">
+
+    <div class="doc-section" id="s3">
+      <h2><span class="sec-num">03</span> Data Ownership</h2>
+      <ul>
+        <li>You retain full ownership of the data you upload to the ATS.</li>
+        <li>We process your data only to provide the service as outlined in our Privacy Policy.</li>
+      </ul>
+    </div>
+    <hr class="doc-divider">
+
+    <div class="doc-section" id="s4">
+      <h2><span class="sec-num">04</span> Service Availability</h2>
+      <ul>
+        <li>We aim to provide reliable, uninterrupted access but cannot guarantee 100% uptime.</li>
+        <li>Scheduled maintenance or updates may temporarily affect platform availability.</li>
+      </ul>
+    </div>
+    <hr class="doc-divider">
+
+    <div class="doc-section" id="s5">
+      <h2><span class="sec-num">05</span> Prohibited Activities</h2>
+      <ul>
+        <li>Attempting to gain unauthorized access to any part of the system or its infrastructure.</li>
+        <li>Using the ATS for spam, fraud, or any unlawful recruitment practices.</li>
+        <li>Reverse engineering, decompiling, or otherwise disrupting the platform.</li>
+      </ul>
+    </div>
+    <hr class="doc-divider">
+
+    <div class="doc-section" id="s6">
+      <h2><span class="sec-num">06</span> Termination</h2>
+      <ul>
+        <li>We reserve the right to suspend or permanently terminate accounts that violate these terms.</li>
+        <li>Users may discontinue use of the platform at any time by closing their account.</li>
+      </ul>
+    </div>
+    <hr class="doc-divider">
+
+    <div class="doc-section" id="s7">
+      <h2><span class="sec-num">07</span> Limitation of Liability</h2>
+      <p>To the maximum extent permitted by applicable law, PrabhaXAi shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of or inability to use the platform, even if we have been advised of the possibility of such damages.</p>
+    </div>
+    <hr class="doc-divider">
+
+    <div class="doc-section" id="s8">
+      <h2><span class="sec-num">08</span> Changes to Terms</h2>
+      <p>We may update these Terms of Service from time to time. When we do, we will revise the "Last Updated" date at the top of this page. Continued use of the platform after changes are posted constitutes your acceptance of the updated terms.</p>
+    </div>
+    <hr class="doc-divider">
+
+    <div class="doc-section" id="s9">
+      <h2><span class="sec-num">09</span> Contact</h2>
+      <div class="contact-box">
+        <div class="contact-box-icon">✉️</div>
+        <div class="contact-box-text">
+          <h4>Have a question about these terms?</h4>
+          <p>Reach our legal team at <a href="mailto:legal@prabhaxai.com">legal@prabhaxai.com</a> or visit our <a href="contact.html">Contact page</a>. We respond within 2 business days.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="nav-logo" href="index.html"><div class="logo-icon">A</div>PrabhaXAi Software</a>
+        <p>Complete applicant tracking and hiring management platform for modern recruiting teams and agencies.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Product</div>
+        <ul><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="integrations.html">Integrations</a></li><li><a href="changelog.html">Changelog</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Platform</div>
+        <ul><li><a href="#">Dashboard</a></li><li><a href="#">Job Openings</a></li><li><a href="#">Candidates</a></li><li><a href="#">Reports</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Company</div>
+        <ul><li><a href="about.html">About</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li><li><a href="careers.html">Careers</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Legal</div>
+        <ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Service</a></li><li><a href="security.html">Security</a></li><li><a href="gdpr.html">GDPR</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 PrabhaXAi Software. All rights reserved.</span>
+      <div class="footer-status"><span class="status-dot"></span>All systems operational</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.style.background = window.scrollY > 20 ? 'rgba(245,247,255,0.96)' : 'rgba(245,247,255,0.85)';
+  });
+  document.getElementById('hamburger').addEventListener('click', function() {
+    const links = document.querySelector('.nav-links');
+    const actions = document.querySelector('.nav-actions');
+    if (links.style.display === 'flex') { links.style.display = ''; actions.style.display = ''; }
+    else { links.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:68px;left:0;right:0;background:rgba(245,247,255,0.98);padding:20px;gap:4px;border-bottom:1px solid rgba(0,0,0,.08);backdrop-filter:blur(20px);z-index:99'; actions.style.cssText = 'display:flex;position:fixed;left:0;right:0;background:rgba(245,247,255,0.98);padding:16px 20px;gap:10px;bottom:0;border-top:1px solid rgba(0,0,0,.08);z-index:99'; }
+  });
+</script>
+</body>
+</html>

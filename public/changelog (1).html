@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Changelog — PrabhaXAi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f5f7ff;--bg2:#eef0f8;--surface:#ffffff;--surface2:#f0f2fc;--border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.14);--accent:#4f6ef7;--accent2:#7c3aff;--accent3:#00b89a;--text:#0d1020;--text2:#4a5270;--text3:#8890aa;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+  body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.5}
+  h1,h2,h3,h4{font-family:'Geist',sans-serif}
+  .gradient-text{background:linear-gradient(120deg,#3d5ce8 0%,#7c3aff 50%,#4f6ef7 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .page-hero{padding:140px 40px 60px;text-align:center;position:relative;overflow:hidden}
+  .page-hero-glow{position:absolute;top:0;left:50%;transform:translateX(-50%);width:800px;height:500px;pointer-events:none;background:radial-gradient(ellipse at center,rgba(79,110,247,.13) 0%,rgba(124,58,255,.06) 40%,transparent 70%)}
+  .page-hero h1{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:800;line-height:1.08;letter-spacing:-.03em;max-width:700px;margin:0 auto 20px;animation:fadeUp .7s ease both}
+  .page-hero p{font-size:1.05rem;color:var(--text2);max-width:520px;margin:0 auto;font-weight:300;line-height:1.7;animation:fadeUp .7s ease .1s both}
+  .section-label{display:inline-flex;align-items:center;gap:8px;font-size:.75rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.12em;margin-bottom:16px}
+  .section-label::before{content:'';width:20px;height:1px;background:var(--accent)}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .fade-in{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+  .fade-in.visible{opacity:1;transform:none}
+
+  /* CHANGELOG LAYOUT */
+  .changelog-wrap{max-width:860px;margin:0 auto;padding:60px 40px 100px}
+  .cl-entry{display:grid;grid-template-columns:160px 1fr;gap:48px;margin-bottom:64px;position:relative}
+  .cl-entry::before{content:'';position:absolute;left:160px;top:8px;bottom:-64px;width:1px;background:var(--border)}
+  .cl-entry:last-child::before{display:none}
+  .cl-meta{position:relative}
+  .cl-date{font-size:.82rem;color:var(--text3);font-weight:500;padding-top:4px}
+  .cl-version{font-family:'Geist',sans-serif;font-size:1.05rem;font-weight:700;color:var(--text);margin-top:6px}
+  .cl-dot{position:absolute;right:-28px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--bg);box-shadow:0 0 0 3px rgba(79,110,247,.2)}
+  .cl-body{}
+  .cl-type-badge{display:inline-block;font-size:.65rem;font-weight:700;padding:3px 10px;border-radius:100px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px}
+  .type-release{background:rgba(79,110,247,.1);color:var(--accent)}
+  .type-patch{background:rgba(0,184,154,.1);color:#00956e}
+  .type-hotfix{background:rgba(255,140,50,.12);color:#d97706}
+  .cl-title{font-family:'Geist',sans-serif;font-size:1.4rem;font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+  .cl-summary{font-size:.9rem;color:var(--text2);line-height:1.75;margin-bottom:24px}
+  .cl-items{display:flex;flex-direction:column;gap:10px}
+  .cl-item{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:10px}
+  .cl-item-tag{font-size:.62rem;font-weight:700;padding:3px 8px;border-radius:6px;text-transform:uppercase;letter-spacing:.05em;flex-shrink:0;margin-top:1px}
+  .tag-new{background:rgba(79,110,247,.1);color:var(--accent)}
+  .tag-improved{background:rgba(124,58,255,.1);color:var(--accent2)}
+  .tag-fixed{background:rgba(0,184,154,.1);color:#00956e}
+  .tag-removed{background:rgba(239,68,68,.1);color:#dc2626}
+  .cl-item-text{font-size:.875rem;color:var(--text2);line-height:1.55}
+  .cl-item-text strong{color:var(--text);font-weight:600}
+  @media(max-width:900px){.nav-links,}
+  @media(max-width:640px){.cl-entry{grid-template-columns:1fr}.cl-entry::before{display:none}.cl-meta{display:flex;align-items:center;gap:16px}.cl-dot{display:none}}
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:68px;background:rgba(245,247,255,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:all .3s}
+  .nav-logo{display:flex;align-items:center;gap:10px;font-size:1.1rem;font-weight:700;color:var(--text);text-decoration:none;font-family:'Geist',sans-serif;letter-spacing:-0.02em}
+  .logo-icon{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;flex-shrink:0}
+  .nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+  .nav-links a{color:var(--text2);text-decoration:none;font-size:.9rem;padding:6px 14px;border-radius:8px;transition:all .2s}
+  .nav-links a:hover{color:var(--text);background:rgba(0,0,0,.05)}
+  .nav-links a.active{color:var(--accent);font-weight:500;background:rgba(79,110,247,.07)}
+  .nav-actions{display:flex;align-items:center;gap:10px}
+  .btn-ghost{background:none;border:1px solid var(--border2);color:var(--text2);padding:8px 18px;border-radius:8px;font-size:.875rem;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--text)}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff;padding:9px 20px;border-radius:8px;font-size:.875rem;cursor:pointer;font-family:'Inter',sans-serif;font-weight:500;transition:all .2s;box-shadow:0 4px 20px rgba(79,110,247,.3)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 28px rgba(79,110,247,.45)}
+  .btn-large{padding:14px 32px;border-radius:10px;font-size:.95rem;font-weight:500}
+  .btn-outline{background:none;border:1px solid var(--border2);color:var(--text2);padding:13px 28px;border-radius:10px;font-size:.95rem;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+  .btn-outline:hover{border-color:rgba(0,0,0,.3);color:var(--text);background:rgba(0,0,0,.04)}
+  .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+  .hamburger span{display:block;width:22px;height:2px;background:var(--text2);border-radius:2px;transition:.3s}
+  /* FOOTER */
+  footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 40px 32px}
+  .footer-inner{max-width:1200px;margin:0 auto}
+  .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+  .footer-brand p{font-size:.875rem;color:var(--text3);margin-top:12px;line-height:1.65;max-width:260px}
+  .footer-col-title{font-family:'Geist',sans-serif;font-size:.8rem;font-weight:700;color:var(--text);margin-bottom:16px}
+  .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .footer-col a{color:var(--text3);text-decoration:none;font-size:.85rem;transition:color .2s}
+  .footer-col a:hover{color:var(--text2)}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--border);flex-wrap:wrap;gap:12px}
+  .footer-copy{font-size:.8rem;color:var(--text3)}
+  .footer-status{display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--text3)}
+  .status-dot{width:7px;height:7px;background:var(--accent3);border-radius:50%}
+</style>
+</head>
+<body>
+<nav id="navbar">
+  <a class="nav-logo" href="index.html">
+    <div class="logo-icon">A</div>
+    PrabhaXAi
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-ghost">Sign In</button>
+    <button class="btn-primary">Start Free Trial →</button>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-glow"></div>
+  <div class="section-label">What's New</div>
+  <h1>Changelog</h1>
+  <p>We ship improvements every week. Here's everything we've launched, fixed, and improved in PrabhaXAi.</p>
+</div>
+
+<div class="changelog-wrap">
+
+  <div class="cl-entry fade-in">
+    <div class="cl-meta">
+      <div class="cl-date">Dec 18, 2025</div>
+      <div class="cl-version">v3.4.0</div>
+      <div class="cl-dot"></div>
+    </div>
+    <div class="cl-body">
+      <span class="cl-type-badge type-release">Major Release</span>
+      <div class="cl-title">AI Screening Engine + Bulk Actions</div>
+      <div class="cl-summary">Our biggest release this quarter. The new AI Screening Engine automatically scores applicants by job fit before a human reviews them — saving recruiters hours each day. Plus, bulk actions let you move, tag, or email hundreds of candidates at once.</div>
+      <div class="cl-items">
+        <div class="cl-item"><span class="cl-item-tag tag-new">New</span><div class="cl-item-text"><strong>AI Screening Engine</strong> — Automatically rank candidates by match score using job description and historical hiring data.</div></div>
+        <div class="cl-item"><span class="cl-item-tag tag-new">New</span><div class="cl-item-text"><strong>Bulk Actions</strong> — Select multiple candidates and move, tag, email, or reject them in one click.</div></div>
+        <div class="cl-item"><span class="cl-item-tag tag-new">New</span><div class="cl-item-text"><strong>Offer Letter Templates</strong> — Create reusable offer letter templates with dynamic placeholders that auto-fill.</div></div>
+        <div class="cl-item"><span class="cl-item-tag tag-improved">Improved</span><div class="cl-item-text"><strong>Kanban Board</strong> — Drag-and-drop is now 3× faster with optimistic UI updates and no page reload.</div></div>
+        <div class="cl-item"><span class="cl-item-tag tag-fixed">Fixed</span><div class="cl-item-text"><strong>Email Sync</strong> — Fixed an edge case where replied emails were not appearing in candidate timelines for Outlook users.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cl-entry fade-in">
+    <div class="cl-meta">
+      <div class="cl-date">Nov 29, 2025</div>
+      <div class="cl-version">v3.3.2</div>
+      <div class="cl-dot"></div>
+    </div>
+    <div class="cl-body">
+      <span class="cl-type-badge type-patch">Patch</span>
+      <div class="cl-title">Performance & Stability Improvements</div>
+      <div class="cl-summary">A collection of speed improvements, bug fixes, and small UI polish items based on user feedback from the v3.3.0 release.</div>
+      <div class="cl-items">
+        <div class="cl-item"><span class="cl-item-tag tag-improved">Improved</span><div class="cl-item-text"><strong>Dashboard load time</strong> reduced by 42% through lazy-loading widgets and smarter data caching.</div></div>
+        <div class="cl-item"><span class="cl-item-tag tag-fixed">Fixed</span><div class="cl-item-text"><strong>Google Calendar sync</strong> — Events created from the ATS now correctly appear in attendees' calendars.</div></div>
+        <div class="cl-item"><span class="cl-item-tag tag-fixed">Fixed</span><div class="cl-item-text"><strong>Mobile keyboard</strong> — Fixed layout shift on iOS when soft keyboard appears in candidate forms.</div></div>
+        <div class="cl-item"><span class="cl-item-tag tag-improved">Improved</span><div class="cl-item-text"><strong>Slack notifications</strong> — Messages are now grouped by job opening to reduce noise in busy channels.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cl-entry fade-in">
+    <div class="cl-meta">
+      <div class="cl-date">Nov 5, 2025</div>
+      <div class="cl-version">v3.3.0</div>
+      <div class="cl-dot"></div>
+    </div>
+    <div class="cl-body">
+      <span class="cl-type-badge type-release">Release</span>
+      <div class="cl-title">Client Portal & Team Permissions</div>
+      <div class="cl-summary">The new Client Portal lets you share curated shortlists with hiring managers and clients — without giving them full dashboard access. Combined with granular team permissions, you now have complete control over who sees what.</div>
+      <div class="cl-items">
+        <div class="cl-item"><span class="cl-item-tag tag-new">New</span><div class="cl-item-text"><strong>Client Portal</strong> — Share candidate shortlists via a branded, read-only link with optional feedback buttons.</div></div>
+        <div class="cl-item"><span class="cl-item-tag tag-new">New</span><div class="cl-item-text"><strong>Team Permissions</strong> — Set role-based access: Admin, Recruiter, Hiring Manager, Viewer — with field-level controls.</div></div>
+        <div class="cl-item"><span class="cl-item-tag tag-improved">Improved</span><div class="cl-item-text"><strong>Reports</strong> — New time-to-hire and source attribution charts added to the analytics dashboard.</div></div>
+        <div class="cl-item"><span class="cl-item-tag tag-removed">Removed</span><div class="cl-item-text"><strong>Legacy import format</strong> — The old CSV import schema (v1) has been retired. Please use the v2 template.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cl-entry fade-in">
+    <div class="cl-meta">
+      <div class="cl-date">Oct 14, 2025</div>
+      <div class="cl-version">v3.2.1</div>
+      <div class="cl-dot"></div>
+    </div>
+    <div class="cl-body">
+      <span class="cl-type-badge type-hotfix">Hotfix</span>
+      <div class="cl-title">Critical Email Delivery Fix</div>
+      <div class="cl-summary">An urgent patch to address email delivery failures affecting a subset of users on custom SMTP configurations.</div>
+      <div class="cl-items">
+        <div class="cl-item"><span class="cl-item-tag tag-fixed">Fixed</span><div class="cl-item-text"><strong>SMTP email delivery</strong> — Resolved authentication failure when using custom SMTP with OAuth 2.0 tokens.</div></div>
+        <div class="cl-item"><span class="cl-item-tag tag-fixed">Fixed</span><div class="cl-item-text"><strong>Email bounce handling</strong> — Soft bounces no longer permanently suppress future emails to an address.</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="nav-logo" href="index.html"><div class="logo-icon">A</div>PrabhaXAi Software</a>
+        <p>Complete applicant tracking and hiring management platform for modern recruiting teams and agencies.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Product</div>
+        <ul><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="integrations.html">Integrations</a></li><li><a href="changelog.html">Changelog</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Platform</div>
+        <ul><li><a href="#">Dashboard</a></li><li><a href="#">Job Openings</a></li><li><a href="#">Candidates</a></li><li><a href="#">Reports</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Company</div>
+        <ul><li><a href="about.html">About</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li><li><a href="careers.html">Careers</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Legal</div>
+        <ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="security.html">Security</a></li><li><a href="gdpr.html">GDPR</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 PrabhaXAi Software. All rights reserved.</span>
+      <div class="footer-status"><span class="status-dot"></span>All systems operational</div>
+    </div>
+  </div>
+</footer>
+<script>
+  
+  
+  const observer = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.style.background = window.scrollY > 20 ? 'rgba(245,247,255,0.96)' : 'rgba(245,247,255,0.85)';
+  });
+  document.getElementById('hamburger').addEventListener('click', function() {
+    const links = document.querySelector('.nav-links');
+    const actions = document.querySelector('.nav-actions');
+    if (links.style.display === 'flex') { links.style.display = ''; actions.style.display = ''; }
+    else { links.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:68px;left:0;right:0;background:rgba(245,247,255,0.98);padding:20px;gap:4px;border-bottom:1px solid rgba(0,0,0,.08);backdrop-filter:blur(20px);z-index:99'; actions.style.cssText = 'display:flex;position:fixed;left:0;right:0;background:rgba(245,247,255,0.98);padding:16px 20px;gap:10px;bottom:0;border-top:1px solid rgba(0,0,0,.08);z-index:99'; }
+  });
+</script>
+</body>
+</html>
